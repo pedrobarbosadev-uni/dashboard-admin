@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduPrime — Sistema de Gestão Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="login-screen">
+      <div class="login-bg">
+        <div class="login-blob blob-1"></div>
+        <div class="login-blob blob-2"></div>
+        <div class="login-blob blob-3"></div>
+        <div class="login-grid"></div>
+      </div>
+      <div class="login-container">
+        <div class="login-left">
+          <div class="login-brand">
+            <div class="brand-icon"><span>E</span></div>
+            <span class="brand-name">EduPrime</span>
+          </div>
+          <div class="login-hero">
+            <div class="hero-illustration">
+              <div class="hero-card card-float-1">
+                <div class="hero-card-icon" style="background: #2563eb20">
+                  📊
+                </div>
+                <div>
+                  <div class="hero-card-label">Desempenho</div>
+                  <div class="hero-card-value">+18% este mês</div>
+                </div>
+              </div>
+              <div class="hero-card card-float-2">
+                <div class="hero-card-icon" style="background: #10b98120">
+                  ✅
+                </div>
+                <div>
+                  <div class="hero-card-label">Presença Média</div>
+                  <div class="hero-card-value">94.2%</div>
+                </div>
+              </div>
+              <div class="hero-central">
+                <div class="hero-ring ring-1"></div>
+                <div class="hero-ring ring-2"></div>
+                <div class="hero-ring ring-3"></div>
+                <div class="hero-icon-center">🎓</div>
+              </div>
+              <div class="hero-card card-float-3">
+                <div class="hero-card-icon" style="background: #f59e0b20">
+                  🏆
+                </div>
+                <div>
+                  <div class="hero-card-label">Alunos Destaque</div>
+                  <div class="hero-card-value">127 alunos</div>
+                </div>
+              </div>
+            </div>
+            <h1 class="hero-title">
+              Gestão escolar<br /><em>inteligente e moderna</em>
+            </h1>
+            <p class="hero-sub">
+              Centralize alunos, notas, frequência e finanças em uma plataforma
+              unificada.
+            </p>
+          </div>
+        </div>
+        <div class="login-right">
+          <div class="login-form-card">
+            <div class="login-form-header">
+              <h2>Bom retorno! 👋</h2>
+              <p>Entre com suas credenciais para acessar o painel.</p>
+            </div>
+            <form
+              class="login-form"
+              id="login-form"
+              onsubmit="handleLogin(event)"
+            >
+              <div class="form-group">
+                <label>E-mail institucional</label>
+                <div class="input-wrap">
+                  <span class="input-icon">✉️</span>
+                  <input
+                    type="email"
+                    id="login-email"
+                    placeholder="admin@eduprime.com.br"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Senha</label>
+                <div class="input-wrap">
+                  <span class="input-icon">🔒</span>
+                  <input
+                    type="password"
+                    id="login-password"
+                    placeholder="••••••••"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw"
+                    onclick="togglePassword()"
+                  >
+                    👁
+                  </button>
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" />
+                  <span class="checkmark"></span>
+                  Lembrar-me
+                </label>
+                <a href="#" class="forgot-link">Esqueci minha senha</a>
+              </div>
+              <button type="submit" class="btn-login" id="btn-login">
+                <span class="btn-text">Entrar no sistema</span>
+                <span class="btn-loader" style="display: none">⏳</span>
+              </button>
+              <p class="login-hint">
+                Use: <code>admin@eduprime.com.br</code> / <code>admin123</code>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== APP SHELL ==================== -->
+    <div id="app" class="app" style="display: none">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="brand-icon"><span>E</span></div>
+            <span class="brand-name">EduPrime</span>
+          </div>
+          <button
+            class="sidebar-toggle"
+            onclick="toggleSidebar()"
+            title="Recolher menu"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="sidebar-user">
+          <div
+            class="user-avatar"
+            style="background: linear-gradient(135deg, #2563eb, #7c3aed)"
+          >
+            <span>AD</span>
+          </div>
+          <div class="user-info">
+            <div class="user-name">Admin Geral</div>
+            <div class="user-role">Administrador</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Principal</div>
+          <ul>
+            <li>
+              <a
+                href="#"
+                class="nav-item active"
+                onclick="navigate('dashboard', this)"
+              >
+                <span class="nav-icon">📊</span
+                ><span class="nav-label">Dashboard</span>
+                <span class="nav-badge">3</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-item" onclick="navigate('alunos', this)">
+                <span class="nav-icon">👨‍🎓</span
+                ><span class="nav-label">Alunos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-item" onclick="navigate('notas', this)">
+                <span class="nav-icon">📝</span
+                ><span class="nav-label">Notas & Frequência</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="nav-item"
+                onclick="navigate('financeiro', this)"
+              >
+                <span class="nav-icon">💰</span
+                ><span class="nav-label">Financeiro</span>
+                <span class="nav-badge danger">5</span>
+              </a>
+            </li>
+          </ul>
+          <div class="nav-section-label">Comunicação</div>
+          <ul>
+            <li>
+              <a href="#" class="nav-item" onclick="navigate('mural', this)">
+                <span class="nav-icon">📢</span
+                ><span class="nav-label">Mural & Avisos</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                class="nav-item"
+                onclick="navigate('calendario', this)"
+              >
+                <span class="nav-icon">📅</span
+                ><span class="nav-label">Calendário</span>
+              </a>
+            </li>
+          </ul>
+          <div class="nav-section-label">Sistema</div>
+          <ul>
+            <li>
+              <a href="#" class="nav-item" onclick="navigate('ranking', this)">
+                <span class="nav-icon">🏆</span
+                ><span class="nav-label">Ranking Alunos</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav-item" onclick="navigate('perfil', this)">
+                <span class="nav-icon">⚙️</span
+                ><span class="nav-label">Perfil & Config.</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn-logout" onclick="handleLogout()">
+            <span>🚪</span><span class="nav-label">Sair</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-wrapper">
+        <!-- HEADER -->
+        <header class="header">
+          <div class="header-left">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">
+              ☰
+            </button>
+            <div class="search-bar">
+              <span class="search-icon">🔍</span>
+              <input
+                type="text"
+                placeholder="Buscar alunos, turmas, professores..."
+                id="global-search"
+                oninput="handleSearch(this.value)"
+              />
+              <span class="search-shortcut">⌘K</span>
+            </div>
+          </div>
+          <div class="header-right">
+            <button
+              class="header-btn"
+              onclick="toggleDarkMode()"
+              title="Modo escuro"
+            >
+              🌙
+            </button>
+            <div class="notif-wrap">
+              <button class="header-btn notif-btn" onclick="toggleNotif()">
+                🔔<span class="notif-dot"></span>
+              </button>
+              <div class="notif-dropdown" id="notif-dropdown">
+                <div class="notif-header">
+                  <span>Notificações</span
+                  ><button onclick="markAllRead()">Marcar todas lidas</button>
+                </div>
+                <div class="notif-list">
+                  <div class="notif-item unread">
+                    <div class="notif-icon">💰</div>
+                    <div>
+                      <p>5 mensalidades vencem hoje</p>
+                      <span>Agora</span>
+                    </div>
+                  </div>
+                  <div class="notif-item unread">
+                    <div class="notif-icon">📝</div>
+                    <div>
+                      <p>Lucas M. não entregou trabalho</p>
+                      <span>2h atrás</span>
+                    </div>
+                  </div>
+                  <div class="notif-item unread">
+                    <div class="notif-icon">👤</div>
+                    <div>
+                      <p>Novo aluno cadastrado: Ana R.</p>
+                      <span>4h atrás</span>
+                    </div>
+                  </div>
+                  <div class="notif-item">
+                    <div class="notif-icon">📅</div>
+                    <div>
+                      <p>Reunião pedagógica amanhã às 14h</p>
+                      <span>Ontem</span>
+                    </div>
+                  </div>
+                  <div class="notif-item">
+                    <div class="notif-icon">✅</div>
+                    <div>
+                      <p>Relatório mensal exportado</p>
+                      <span>2 dias atrás</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="user-menu-wrap">
+              <button class="user-menu-btn" onclick="toggleUserMenu()">
+                <div class="user-avatar-sm">AD</div>
+                <div class="user-meta">
+                  <span class="user-meta-name">Admin Geral</span>
+                  <span class="user-meta-role">Administrador</span>
+                </div>
+                <span class="chevron">▾</span>
+              </button>
+              <div class="user-dropdown" id="user-dropdown">
+                <a href="#" onclick="navigate('perfil', null)"
+                  >⚙️ Configurações</a
+                >
+                <a href="#">📄 Meu Perfil</a>
+                <a href="#">❓ Ajuda</a>
+                <hr />
+                <a href="#" onclick="handleLogout()" class="logout-link"
+                  >🚪 Sair</a
+                >
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="content" id="page-content">
+          <!-- Pages injected by JS -->
+        </main>
+      </div>
+      <!-- end main-wrapper -->
+    </div>
+    <!-- end app -->
+
+    <!-- CHATBOT WIDGET -->
+    <div class="chatbot-widget" id="chatbot">
+      <div class="chatbot-window" id="chatbot-window" style="display: none">
+        <div class="chatbot-header">
+          <div class="chatbot-avatar">🤖</div>
+          <div>
+            <div class="chatbot-name">EduBot</div>
+            <div class="chatbot-status">● Online</div>
+          </div>
+          <button onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+          <div class="chat-msg bot">
+            <div class="chat-bubble">
+              Olá! Sou o EduBot 👋 Como posso ajudar você hoje?
+            </div>
+          </div>
+          <div class="chat-msg bot">
+            <div class="chat-bubble">
+              Experimente perguntar sobre: <br />• Frequência de alunos<br />•
+              Mensalidades pendentes<br />• Calendário escolar
+            </div>
+          </div>
+        </div>
+        <div class="chatbot-input">
+          <input
+            type="text"
+            placeholder="Digite sua mensagem..."
+            id="chat-input"
+            onkeydown="if (event.key === 'Enter') sendChat();"
+          />
+          <button onclick="sendChat()">➤</button>
+        </div>
+      </div>
+      <button class="chatbot-fab" onclick="toggleChat()">
+        <span class="fab-icon">💬</span>
+        <span class="fab-badge">1</span>
+      </button>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+      <div class="modal" id="modal" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
